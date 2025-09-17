@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 
-Class AuthController extends Controller
+class AuthController extends Controller
 {
     // Register a new user
     public function register(Request $request)
@@ -34,26 +34,26 @@ Class AuthController extends Controller
 
     // Login existing user
     public function login(Request $request)
-	{
-		$request->validate([
-			'email' => 'required|email',
-			'password' => 'required',
-			'remember' => 'sometimes|boolean',
-		]);
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+            'remember' => 'sometimes|boolean',
+        ]);
 
-		$credentials = $request->only('email', 'password');
-		$remember = (bool) $request->boolean('remember');
+        $credentials = $request->only('email', 'password');
+        $remember = (bool) $request->boolean('remember');
 
-		if (!$Auth::attempt($credentials, $remember)) {
-			return response()->json(['message' => 'Invalid credentials'], 401);
-		}
+        if (!Auth::attempt($credentials, $remember)) {
+            return response()->json(['message' => 'Invalid credentials'], 401);
+        }
 
-		$request->session()->regenerate();
+        $request->session()->regenerate();
 
-		return response()->json([
-			'message' => 'Login successful', 
-			'user' => Auth::user(),
-			'remember' => $remember,
-		], 200);
-	}
+        return response()->json([
+            'message' => 'Login successful',
+            'user' => Auth::user(),
+            'remember' => $remember,
+        ], 200);
+    }
 }

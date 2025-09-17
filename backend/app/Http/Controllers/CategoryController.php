@@ -14,7 +14,7 @@ class CategoryController extends Controller
             ->orderBy('name')
             ->get();
 
-        return response()->json(['data => $categories']);
+        return response()->json(['data' => $categories]);
     }
 
     public function store(Request $request)
@@ -36,7 +36,7 @@ class CategoryController extends Controller
     public function showBySlug(string $slug)
     {
         $category = Category::where('slug', $slug)
-        ->firstOrFail();
+            ->firstOrFail();
 
         $products = $category->products()->orderByDesc('id')->get();
 
